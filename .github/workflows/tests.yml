@@ -1,0 +1,64 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: setup uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: install python
+        run: uv python install 3.12
+
+      - name: create virtual environment
+        run: uv venv --python 3.12
+
+      - name: install dependencies
+        run: uv pip install -e ".[dev]"
+
+      - name: run ruff lint
+        run: uv run ruff check .
+
+      - name: run ruff format check
+        run: uv run ruff format --check .
+
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version:
+          - "3.11"
+          - "3.12"
+          - "3.13"
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: setup uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: install python
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: create virtual environment
+        run: uv venv --python ${{ matrix.python-version }}
+
+      - name: install dependencies
+        run: uv pip install -e ".[test]"
+
+      - name: run pytest
+        run: uv run pytest

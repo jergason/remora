@@ -1,0 +1,46 @@
+# virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# python bytecode/cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# build/distribution artifacts
+build/
+dist/
+.eggs/
+*.egg
+*.egg-info/
+pip-wheel-metadata/
+
+# test/coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+
+# type/lint/tool caches
+.mypy_cache/
+.ruff_cache/
+.pyre/
+
+# editor/os noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# remora runtime data
+.remora/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
