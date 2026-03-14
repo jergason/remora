@@ -27,6 +27,7 @@ dev = [
 
 [project.scripts]
 remora = "remora.cli:main"
+remora-query = "remora.query:main"
 
 [tool.setuptools]
 packages = ["remora"]
